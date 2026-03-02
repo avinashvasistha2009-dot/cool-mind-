@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindEase — A Calm Place for Your Mind</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #8fbc8f;
+    --sage-light: #c8e6c9;
+    --mint: #b8e0d2;
+    --sky: #d4eaf7;
+    --blush: #f7dce0;
+    --cream: #faf8f3;
+    --text: #3a4a3a;
+    --text-soft: #6b7c6b;
+    --accent: #6ab7a8;
+    --accent2: #e8a5a5;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(250,248,243,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(143,188,143,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 80px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HOME */
+  .hero {
+    min-height: calc(100vh - 80px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+  }
+  .blob1 { width: 400px; height: 400px; background: var(--mint); top: -100px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 300px; height: 300px; background: var(--blush); bottom: -50px; right: -50px; animation-delay: 3s; }
+  .blob3 { width: 250px; height: 250px; background: var(--sky); top: 50%; left: 60%; animation-delay: 5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--sage-light);
+    color: var(--text);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: white;
+    border: none; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 20px rgba(106,183,168,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(106,183,168,0.4); }
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid rgba(143,188,143,0.5);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--sage-light); border-color: var(--sage); }
+
+  .feature-strip {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
+    padding: 40px;
+    background: white;
+    border-top: 1px solid rgba(143,188,143,0.15);
+    border-bottom: 1px solid rgba(143,188,143,0.15);
+  }
+  .feature-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: var(--cream);
+    border-radius: 30px;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  /* SECTION STYLES */
+  .section { padding: 60px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+  .section-header p { color: var(--text-soft); font-size: 1rem; }
+
+  /* TASKS PAGE */
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .task-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .task-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--sage-light); }
+  .task-card .task-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .task-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 8px; }
+  .task-card p { color: var(--text-soft); font-size: 0.9rem; line-height: 1.6; }
+  .task-card .task-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--sage-light);
+    color: var(--text);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .task-card.done { background: linear-gradient(135deg, #f0faf5, #e8f5e9); border-color: var(--sage); }
+  .task-card.done::after {
+    content: '✓ Done';
+    position: absolute; bottom: 20px; right: 20px;
+    background: var(--sage);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* MODAL for tasks */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(58,74,58,0.4);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 48px;
+    max-width: 480px; width: 90%;
+    text-align: center;
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 12px; }
+  .modal p { color: var(--text-soft); margin-bottom: 24px; line-height: 1.7; }
+  .modal .timer {
+    font-size: 3rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    margin: 20px 0;
+  }
+  .modal-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cheer-box {
+    display: none;
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+  .cheer-box.show { display: block; animation: fadeUp 0.4s ease; }
+  .cheer-box p { color: var(--text); font-size: 1.1rem; font-weight: 500; }
+
+  /* GAMES PAGE */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .game-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .game-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--mint); }
+  .game-card .game-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .game-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 8px; }
+  .game-card p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 20px; }
+
+  /* BUBBLE GAME */
+  #bubble-arena {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, var(--sky), var(--mint));
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    display: none;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+    border: 2px solid rgba(255,255,255,0.8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+    animation: rise linear infinite;
+  }
+  .bubble:hover { transform: scale(1.1); }
+  @keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-250px); opacity: 0; }
+  }
+
+  /* MEMORY GAME */
+  #memory-grid {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    background: var(--sage-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    transform-style: preserve-3d;
+    position: relative;
+    user-select: none;
+  }
+  .mem-card .front, .mem-card .back {
+    position: absolute; inset: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden;
+  }
+  .mem-card .front { background: var(--sage-light); font-size: 1.3rem; }
+  .mem-card .back { background: white; border: 2px solid var(--sage-light); font-size: 1.5rem; transform: rotateY(180deg); }
+  .mem-card.flipped { transform: rotateY(180deg); }
+  .mem-card.matched .front { background: var(--mint); }
+
+  /* REACTION GAME */
+  #reaction-box {
+    display: none;
+    width: 100%; height: 120px;
+    border-radius: 16px;
+    display: none;
+    align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements-container { max-width: 700px; margin: 0 auto; }
+  .achievement-list { display: flex; flex-direction: column; gap: 16px; }
+  .achievement-item {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex; align-items: center; gap: 20px;
+    border-left: 4px solid var(--sage-light);
+    transition: transform 0.2s;
+  }
+  .achievement-item:hover { transform: translateX(4px); }
+  .achievement-item.earned { border-left-color: var(--accent); background: linear-gradient(to right, #f0faf8, white); }
+  .ach-icon { font-size: 2rem; flex-shrink: 0; }
+  .ach-text h4 { font-weight: 600; margin-bottom: 4px; }
+  .ach-text p { color: var(--text-soft); font-size: 0.85rem; }
+  .ach-status {
+    margin-left: auto;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--sage-light);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .ach-status.earned { background: var(--accent); color: white; }
+
+  .progress-bar-wrap {
+    background: var(--sage-light);
+    border-radius: 10px;
+    height: 10px;
+    margin: 8px 0 24px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--sage));
+    border-radius: 10px;
+    transition: width 0.8s ease;
+  }
+
+  /* ABOUT */
+  .about-hero {
+    text-align: center;
+    padding: 60px 40px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .about-hero h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 20px; }
+  .about-hero p { color: var(--text-soft); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px; }
+  .about-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 900px; margin: 40px auto;
+    padding: 0 40px;
+  }
+  .about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .about-card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .about-card h4 { font-weight: 600; margin-bottom: 8px; }
+  .about-card p { color: var(--text-soft); font-size: 0.85rem; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid rgba(143,188,143,0.2);
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    margin-top: 40px;
+  }
+
+  /* SCORE / counter */
+  .score-display {
+    display: inline-block;
+    background: var(--sage-light);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+
+  /* Breathing */
+  .breath-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--mint), var(--accent));
+    margin: 16px auto;
+    animation: none;
+    transition: transform 4s ease-in-out;
+  }
+  .breath-circle.inhale { transform: scale(2); }
+  .breath-circle.exhale { transform: scale(1); }
+  .breath-label { font-size: 0.9rem; color: var(--text-soft); margin-top: 8px; }
+
+  /* Gratitude */
+  .gratitude-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--sage-light);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--cream);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .gratitude-input:focus { border-color: var(--accent); }
+
+  /* Emoji match */
+  .emoji-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .emoji-btn {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    border: 2px solid var(--sage-light);
+    background: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .emoji-btn:hover { transform: scale(1.15); border-color: var(--accent); }
+  .emoji-btn.selected { border-color: var(--accent); background: var(--mint); }
+  .emoji-btn.correct { border-color: #4caf50; background: #e8f5e9; animation: bounce 0.4s; }
+  .emoji-btn.wrong { border-color: #e57373; background: #fde8e8; animation: shake 0.3s; }
+  @keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.8rem; }
+    .section { padding: 40px 20px; }
+    #memory-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MindEase 🌿</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('tasks')">Tasks</a></li>
+    <li><a href="#" onclick="showPage('games')">Games</a></li>
+    <li><a href="#" onclick="showPage('achievements')">Achievements</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+    <div class="hero-content">
+      <span class="hero-tag">💙 No pressure, no competition</span>
+      <h1>A calm place for<br><em>your mind</em></h1>
+      <p>Welcome to MindEase. A safe space for students and professionals to relax, refresh, and feel better — one small task at a time.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('tasks')">Start a Task 🌱</button>
+        <button class="btn-secondary" onclick="showPage('games')">Play a Game 🎮</button>
+      </div>
+    </div>
+  </div>
+  <div class="feature-strip">
+    <div class="feature-pill">🧘 Breathing Exercises</div>
+    <div class="feature-pill">🎮 Mini Games</div>
+    <div class="feature-pill">✍️ Gratitude Writing</div>
+    <div class="feature-pill">🌟 Positive Encouragement</div>
+    <div class="feature-pill">🧩 Simple Puzzles</div>
+  </div>
+</div>
+
+<!-- TASKS PAGE -->
+<div id="page-tasks" class="page">
+  <div class="section">
+    <div class="section-header">
+      <h2>Easy Tasks 🌸</h2>
+      <p>No pressure. Pick any task that feels right today.</p>
+    </div>
+    <div class="tasks-grid" id="tasks-grid">
+      <div class="task-card" onclick="openTask('breathing')" id="task-breathing">
+        <span class="task-badge">2 min</span>
+        <div class="task-icon">🫁</div>
+        <h3>Breathing Exercise</h3>
+        <p>Take 5 slow, deep breaths. Let your body relax with each exhale.</p>
+      </div>
+      <div class="task-card" onclick="openTask('gratitude')" id="task-gratitude">
+        <span class="task-badge">1 min</span>
+        <div class="task-icon">✍️</div>
+        <h3>Gratitude Write</h3>
+        <p>Write one thing you're grateful for right now, big or small.</p>
+      </div>
+      <div class="task-card" onclick="openTask('stretch')" id="task-stretch">
+        <span class="task-badge">30 sec</span>
+        <div class="task-icon">🙆</div>
+        <h3>Stretch Break</h3>
+        <p>Stretch your arms, neck, and back. Let your body reset.</p>
+      </div>
+      <div class="task-card" onclick="openTask('eyes')" id="task-eyes">
+        <span class="task-badge">1 min</span>
+        <div class="task-icon">👁️</div>
+        <h3>Eye Rest</h3>
+        <p>Look away from the screen. Focus on something far away.</p>
+      </div>
+      <div class="task-card" onclick="openTask('water')" id="task-water">
+        <span class="task-badge">Quick</span>
+        <div class="task-icon">💧</div>
+        <h3>Drink Water</h3>
+        <p>Take a moment to drink a glass of water. Hydration helps!</p>
+      </div>
+      <div class="task-card" onclick="openTask('smile')" id="task-smile">
+        <span class="task-badge">30 sec</span>
+        <div class="task-icon">😊</div>
+        <h3>Smile Moment</h3>
+        <p>Think of something that made you smile recently. Sit with that feeling.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES PAGE -->
+<div id="page-games" class="page">
+  <div class="section">
+    <div class="section-header">
+      <h2>Mini Games 🎮</h2>
+      <p>Fun little activities to give your mind a gentle break.</p>
+    </div>
+    <div class="games-grid">
+
+      <!-- Bubble Pop -->
+      <div class="game-card">
+        <div class="game-icon">🫧</div>
+        <h3>Pop the Bubbles</h3>
+        <p>Click the calm bubbles to release stress. How many can you pop?</p>
+        <div class="score-display" id="bubble-score">Score: 0</div><br>
+        <button class="btn-primary" onclick="startBubbles()" id="bubble-btn">Start Game</button>
+        <div id="bubble-arena" style="margin-top:16px"></div>
+        <div id="bubble-result" style="display:none; margin-top:12px; color:var(--accent); font-weight:500;"></div>
+      </div>
+
+      <!-- Memory Game -->
+      <div class="game-card">
+        <div class="game-icon">🧩</div>
+        <h3>Memory Cards</h3>
+        <p>Find the matching pairs! A gentle challenge for your mind.</p>
+        <div class="score-display" id="mem-score">Pairs: 0 / 6</div><br>
+        <button class="btn-primary" onclick="startMemory()" id="mem-btn">Start Game</button>
+        <div id="memory-grid" style="margin-top:16px; display:none;"></div>
+        <div id="mem-result" style="display:none; margin-top:12px; color:var(--accent); font-weight:500;"></div>
+      </div>
+
+      <!-- Emoji Match -->
+      <div class="game-card">
+        <div class="game-icon">😄</div>
+        <h3>Match the Emoji</h3>
+        <p>Find the emoji that matches the description!</p>
+        <div id="emoji-question" style="font-size:1rem; font-weight:500; margin:12px 0; min-height:28px;"></div>
+        <div class="emoji-row" id="emoji-options"></div>
+        <div id="emoji-score-display" class="score-display" style="display:none">Score: 0</div>
+        <button class="btn-primary" onclick="startEmoji()" id="emoji-btn">Start Game</button>
+        <div id="emoji-feedback" style="margin-top:12px; font-weight:500; min-height:24px;"></div>
+      </div>
+
+      <!-- Reaction Game -->
+      <div class="game-card">
+        <div class="game-icon">⚡</div>
+        <h3>30-Second Reaction</h3>
+        <p>Tap when the box turns green! Test your focus.</p>
+        <div class="score-display" id="react-score">Taps: 0</div><br>
+        <div id="reaction-box" style="background:var(--sage-light); border-radius:16px; height:120px; display:flex; align-items:center; justify-content:center; font-weight:500; cursor:pointer; margin-top:12px; font-size:1rem; display:none;" onclick="reactTap()">Tap when GREEN!</div>
+        <div id="react-timer" style="margin-top:8px; color:var(--text-soft); font-size:0.9rem;"></div>
+        <button class="btn-primary" onclick="startReaction()" id="react-btn" style="margin-top:12px;">Start Game</button>
+        <div id="react-result" style="display:none; margin-top:12px; color:var(--accent); font-weight:500;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS PAGE -->
+<div id="page-achievements" class="page">
+  <div class="section">
+    <div class="section-header">
+      <h2>Your Journey 🌟</h2>
+      <p>Every step you take matters. Look how far you've come!</p>
+    </div>
+    <div class="achievements-container">
+      <div id="ach-summary" style="text-align:center; margin-bottom:32px;">
+        <p style="color:var(--text-soft); margin-bottom:8px; font-size:0.9rem;">Tasks completed</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="ach-progress" style="width:0%"></div>
+        </div>
+        <p id="ach-count" style="font-weight:500; color:var(--accent);">0 of 6 tasks done — You're doing great! 💙</p>
+      </div>
+      <div class="achievement-list" id="ach-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <h2>Why MindEase? 💙</h2>
+    <p>Stress is real — for students racing through deadlines, and professionals juggling endless responsibilities. MindEase was built to be a small pause in your busy day.</p>
+    <p>We believe that mental well-being doesn't require hours of meditation or expensive apps. Sometimes, just five deep breaths or a quick game is enough to reset your mind.</p>
+  </div>
+  <div class="about-cards">
+    <div class="about-card">
+      <div class="icon">🌿</div>
+      <h4>Safe & Calm</h4>
+      <p>No scores to stress about, no competition. Just a gentle space that's always here for you.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">🎯</div>
+      <h4>Small Steps</h4>
+      <p>Every tiny task completed is a win. We celebrate small progress because it all adds up.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">🎮</div>
+      <h4>Playful Relief</h4>
+      <p>Games aren't just fun — they redirect your focus and give your brain a chance to breathe.</p>
+    </div>
+    <div class="about-card">
+      <div class="icon">💙</div>
+      <h4>You're Not Alone</h4>
+      <p>Mental health matters. MindEase is a reminder that it's okay to take a break.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Every small step matters 🌱 &nbsp;|&nbsp; MindEase — Made with care for students & professionals</p>
+</footer>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ---- STATE ----
+const completedTasks = new Set();
+const achievementData = [
+  { id: 'breathing', icon: '🫁', name: 'Deep Breather', desc: 'Completed the breathing exercise' },
+  { id: 'gratitude', icon: '✍️', name: 'Grateful Heart', desc: 'Wrote something you are grateful for' },
+  { id: 'stretch', icon: '🙆', name: 'Stretch Star', desc: 'Took a stretch break' },
+  { id: 'eyes', icon: '👁️', name: 'Eye Care Hero', desc: 'Gave your eyes a rest' },
+  { id: 'water', icon: '💧', name: 'Stay Hydrated', desc: 'Drank water and took care of yourself' },
+  { id: 'smile', icon: '😊', name: 'Smile Keeper', desc: 'Found joy in a small moment' },
+];
+const cheers = [
+  '🌟 Amazing! You did something great today!',
+  '💙 Small steps lead to big changes. Proud of you!',
+  '👏 Look at you taking care of yourself!',
+  '😊 You showed up for yourself today. That matters!',
+  '🌱 Every bit of progress counts. Keep going!'
+];
+function randomCheer() { return cheers[Math.floor(Math.random()*cheers.length)]; }
+
+// ---- NAVIGATION ----
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (id === 'achievements') renderAchievements();
+}
+
+// ---- MODAL ----
+function openModal(html) {
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function markTaskDone(id) {
+  completedTasks.add(id);
+  const card = document.getElementById('task-' + id);
+  if (card) card.classList.add('done');
+}
+
+// ---- TASKS ----
+function openTask(type) {
+  if (type === 'breathing') {
+    openModal(`
+      <div class="modal-icon">🫁</div>
+      <h3>Breathing Exercise</h3>
+      <p>Follow the circle. Breathe in as it grows, breathe out as it shrinks.</p>
+      <div class="breath-circle" id="breath-circle"></div>
+      <div class="breath-label" id="breath-label">Ready...</div>
+      <div class="timer" id="breath-timer">5</div>
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="startBreathing()">Begin</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="breath-cheer"></div>
+    `);
+  } else if (type === 'gratitude') {
+    openModal(`
+      <div class="modal-icon">✍️</div>
+      <h3>Gratitude Moment</h3>
+      <p>What is one thing, big or small, that you're grateful for today?</p>
+      <textarea class="gratitude-input" id="gratitude-text" rows="3" placeholder="I'm grateful for..."></textarea>
+      <div class="modal-btns" style="margin-top:16px">
+        <button class="btn-primary" onclick="submitGratitude()">Submit ✨</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="grat-cheer"></div>
+    `);
+  } else if (type === 'stretch') {
+    openModal(`
+      <div class="modal-icon">🙆</div>
+      <h3>Stretch Break</h3>
+      <p>Follow along! Stretch your neck, roll your shoulders, reach your arms up high, then shake it out. Take your time.</p>
+      <div class="timer" id="stretch-timer">30</div>
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="startCountdown('stretch-timer', 30, 'stretch')">Start Timer</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="stretch-cheer"></div>
+    `);
+  } else if (type === 'eyes') {
+    openModal(`
+      <div class="modal-icon">👁️</div>
+      <h3>Eye Rest</h3>
+      <p>Look away from this screen. Focus on something at least 20 feet away. Blink slowly and let your eyes relax.</p>
+      <div class="timer" id="eyes-timer">60</div>
+      <div class="modal-btns">
+        <button class="btn-primary" onclick="startCountdown('eyes-timer', 60, 'eyes')">Start Timer</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="eyes-cheer"></div>
+    `);
+  } else if (type === 'water') {
+    openModal(`
+      <div class="modal-icon">💧</div>
+      <h3>Drink Water</h3>
+      <p>Get up, pour yourself a glass of water, and drink it slowly. Hydration is self-care!</p>
+      <div class="modal-btns" style="margin-top:24px">
+        <button class="btn-primary" onclick="completeSingleTask('water', 'water-cheer')">I drank water! 💧</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="water-cheer"></div>
+    `);
+  } else if (type === 'smile') {
+    openModal(`
+      <div class="modal-icon">😊</div>
+      <h3>Smile Moment</h3>
+      <p>Close your eyes for a few seconds. Think of one thing that made you smile recently — a person, a moment, a tiny joy.</p>
+      <div class="timer" id="smile-timer">30</div>
+      <div class="modal-btns" style="margin-top:8px">
+        <button class="btn-primary" onclick="startCountdown('smile-timer', 30, 'smile')">Start Timer</button>
+        <button class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="cheer-box" id="smile-cheer"></div>
+    `);
+  }
+}
+
+function completeSingleTask(id, cheerId) {
+  markTaskDone(id);
+  const box = document.getElementById(cheerId);
+  if (box) { box.classList.add('show'); box.innerHTML = '<p>' + randomCheer() + '</p>'; }
+}
+
+function startCountdown(timerId, seconds, taskId) {
+  let s = seconds;
+  const el = document.getElementById(timerId);
+  const interval = setInterval(() => {
+    s--;
+    if (el) el.textContent = s;
+    if (s <= 0) {
+      clearInterval(interval);
+      markTaskDone(taskId);
+      const cheer = document.getElementById(taskId + '-cheer');
+      if (cheer) { cheer.classList.add('show'); cheer.innerHTML = '<p>' + randomCheer() + '</p>'; }
+    }
+  }, 1000);
+}
+
+function startBreathing() {
+  let count = 5;
+  const circle = document.getElementById('breath-circle');
+  const label = document.getElementById('breath-label');
+  const timer = document.getElementById('breath-timer');
+  if (timer) timer.textContent = count;
+  let inhale = true;
+  function cycle() {
+    if (count <= 0) {
+      markTaskDone('breathing');
+      if (label) label.textContent = 'Well done! 🌟';
+      const cheer = document.getElementById('breath-cheer');
+      if (cheer) { cheer.classList.add('show'); cheer.innerHTML = '<p>' + randomCheer() + '</p>'; }
+      return;
+    }
+    if (inhale) {
+      if (circle) circle.className = 'breath-circle inhale';
+      if (label) label.textContent = 'Inhale... 🌬️';
+      setTimeout(() => {
+        if (circle) circle.className = 'breath-circle exhale';
+        if (label) label.textContent = 'Exhale... 😮‍💨';
+        inhale = false;
+        setTimeout(() => { count--; if (timer) timer.textContent = count; inhale = true; cycle(); }, 4000);
+      }, 4000);
+    }
+  }
+  cycle();
+}
+
+function submitGratitude() {
+  const val = document.getElementById('gratitude-text').value.trim();
+  if (!val) { alert('Please write something you\'re grateful for 💙'); return; }
+  markTaskDone('gratitude');
+  const cheer = document.getElementById('grat-cheer');
+  if (cheer) { cheer.classList.add('show'); cheer.innerHTML = '<p>' + randomCheer() + '</p>'; }
+}
+
+// ---- ACHIEVEMENTS ----
+function renderAchievements() {
+  const list = document.getElementById('ach-list');
+  const count = completedTasks.size;
+  const pct = Math.round((count / 6) * 100);
+  document.getElementById('ach-progress').style.width = pct + '%';
+  document.getElementById('ach-count').textContent = count + ' of 6 tasks done — ' + (count === 0 ? 'Start your first task! 🌱' : count < 3 ? 'Keep going! 💙' : count < 6 ? "You're doing amazing! 🌟" : "Incredible! Full streak! 🏆");
+  list.innerHTML = achievementData.map(a => {
+    const earned = completedTasks.has(a.id);
+    return `<div class="achievement-item ${earned ? 'earned' : ''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-text">
+        <h4>${a.name}</h4>
+        <p>${a.desc}</p>
+      </div>
+      <span class="ach-status ${earned ? 'earned' : ''}">${earned ? '✓ Earned' : 'Pending'}</span>
+    </div>`;
+  }).join('');
+}
+
+// ---- BUBBLE GAME ----
+let bubbleScore = 0, bubbleInterval = null, bubbleTimer = null;
+function startBubbles() {
+  bubbleScore = 0;
+  document.getElementById('bubble-score').textContent = 'Score: 0';
+  document.getElementById('bubble-result').style.display = 'none';
+  const arena = document.getElementById('bubble-arena');
+  arena.style.display = 'block';
+  arena.innerHTML = '';
+  document.getElementById('bubble-btn').textContent = 'Playing...';
+  document.getElementById('bubble-btn').disabled = true;
+  const emojis = ['🫧','💙','🌸','🌿','⭐','☁️','🍃','✨'];
+  bubbleInterval = setInterval(() => {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 40 + Math.random() * 30;
+    b.style.width = size + 'px'; b.style.height = size + 'px';
+    b.style.left = Math.random() * (arena.offsetWidth - size) + 'px';
+    b.style.bottom = '-60px';
+    b.style.animationDuration = (3 + Math.random() * 3) + 's';
+    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    b.onclick = () => { bubbleScore++; document.getElementById('bubble-score').textContent = 'Score: ' + bubbleScore; b.style.transform = 'scale(0)'; setTimeout(() => b.remove(), 200); };
+    arena.appendChild(b);
+  }, 600);
+  bubbleTimer = setTimeout(() => {
+    clearInterval(bubbleInterval);
+    arena.style.display = 'none';
+    arena.innerHTML = '';
+    const res = document.getElementById('bubble-result');
+    res.style.display = 'block';
+    res.textContent = '🌟 You popped ' + bubbleScore + ' bubbles! Great focus!';
+    document.getElementById('bubble-btn').textContent = 'Play Again';
+    document.getElementById('bubble-btn').disabled = false;
+  }, 20000);
+}
+
+// ---- MEMORY GAME ----
+let memFlipped = [], memMatched = 0, memLock = false, memPairs = 0;
+function startMemory() {
+  memMatched = 0; memPairs = 0; memFlipped = []; memLock = false;
+  document.getElementById('mem-score').textContent = 'Pairs: 0 / 6';
+  document.getElementById('mem-result').style.display = 'none';
+  document.getElementById('mem-btn').style.display = 'none';
+  const emojis = ['🌸','🌿','💙','⭐','🦋','🌈'];
+  const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('memory-grid');
+  grid.style.display = 'grid';
+  grid.innerHTML = cards.map((e, i) => `
+    <div class="mem-card" data-index="${i}" data-emoji="${e}" onclick="flipCard(this)">
+      <div class="front">❓</div>
+      <div class="back">${e}</div>
+    </div>`).join('');
+}
+function flipCard(card) {
+  if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  memFlipped.push(card);
+  if (memFlipped.length === 2) {
+    memLock = true;
+    const [a, b] = memFlipped;
+    if (a.dataset.emoji === b.dataset.emoji) {
+      a.classList.add('matched'); b.classList.add('matched');
+      memMatched++; memFlipped = []; memLock = false;
+      document.getElementById('mem-score').textContent = 'Pairs: ' + memMatched + ' / 6';
+      if (memMatched === 6) {
+        setTimeout(() => {
+          document.getElementById('mem-result').style.display = 'block';
+          document.getElementById('mem-result').textContent = '🎉 You matched all pairs! Wonderful!';
+          document.getElementById('mem-btn').textContent = 'Play Again';
+          document.getElementById('mem-btn').style.display = 'inline-block';
+        }, 400);
+      }
+    } else {
+      setTimeout(() => { a.classList.remove('flipped'); b.classList.remove('flipped'); memFlipped = []; memLock = false; }, 800);
+    }
+  }
+}
+
+// ---- EMOJI MATCH GAME ----
+const emojiRounds = [
+  { q: 'Which emoji means HAPPY?', options: ['😊','😢','😡','😴'], answer: '😊' },
+  { q: 'Which one is a FLOWER?', options: ['🌊','🌸','⛰️','🌙'], answer: '🌸' },
+  { q: 'Which is CALM like nature?', options: ['🔥','💥','🌿','⚡'], answer: '🌿' },
+  { q: 'Which one means LOVE?', options: ['💙','🎃','🦷','🔑'], answer: '💙' },
+  { q: 'Which one is a STAR?', options: ['🌀','🎯','⭐','🔮'], answer: '⭐' },
+];
+let emojiIdx = 0, emojiScore = 0, emojiActive = false;
+function startEmoji() {
+  emojiIdx = 0; emojiScore = 0; emojiActive = true;
+  document.getElementById('emoji-btn').style.display = 'none';
+  document.getElementById('emoji-score-display').style.display = 'inline-block';
+  document.getElementById('emoji-score-display').textContent = 'Score: 0';
+  showEmojiRound();
+}
+function showEmojiRound() {
+  if (emojiIdx >= emojiRounds.length) {
+    document.getElementById('emoji-question').textContent = '🎉 Game Over!';
+    document.getElementById('emoji-options').innerHTML = '';
+    document.getElementById('emoji-feedback').textContent = 'You scored ' + emojiScore + '/' + emojiRounds.length + '! ' + (emojiScore >= 4 ? 'Fantastic! 🌟' : 'Well played! 💙');
+    document.getElementById('emoji-btn').textContent = 'Play Again';
+    document.getElementById('emoji-btn').style.display = 'inline-block';
+    emojiActive = false;
+    return;
+  }
+  const r = emojiRounds[emojiIdx];
+  document.getElementById('emoji-question').textContent = r.q;
+  document.getElementById('emoji-feedback').textContent = '';
+  const opts = [...r.options].sort(() => Math.random() - 0.5);
+  document.getElementById('emoji-options').innerHTML = opts.map(e => `<button class="emoji-btn" onclick="answerEmoji(this, '${e}', '${r.answer}')">${e}</button>`).join('');
+}
+function answerEmoji(btn, chosen, answer) {
+  const btns = document.querySelectorAll('.emoji-btn');
+  btns.forEach(b => b.onclick = null);
+  if (chosen === answer) {
+    btn.classList.add('correct');
+    emojiScore++;
+    document.getElementById('emoji-feedback').textContent = '✅ Correct!';
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('emoji-feedback').textContent = '💙 Not quite — keep going!';
+    btns.forEach(b => { if (b.textContent === answer) b.classList.add('correct'); });
+  }
+  document.getElementById('emoji-score-display').textContent = 'Score: ' + emojiScore;
+  emojiIdx++;
+  setTimeout(showEmojiRound, 1000);
+}
+
+// ---- REACTION GAME ----
+let reactScore = 0, reactActive = false, reactGreen = false, reactTimeout = null, reactEnd = null;
+function startReaction() {
+  reactScore = 0; reactActive = true; reactGreen = false;
+  document.getElementById('react-score').textContent = 'Taps: 0';
+  document.getElementById('react-result').style.display = 'none';
+  document.getElementById('react-btn').style.display = 'none';
+  const box = document.getElementById('reaction-box');
+  box.style.display = 'flex';
+  box.style.background = 'var(--sage-light)';
+  box.textContent = 'Wait...';
+  let timeLeft = 30;
+  document.getElementById('react-timer').textContent = 'Time: 30s';
+  const countdown = setInterval(() => {
+    timeLeft--;
+    document.getElementById('react-timer').textContent = 'Time: ' + timeLeft + 's';
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      clearTimeout(reactTimeout);
+      reactActive = false;
+      box.style.display = 'none';
+      document.getElementById('react-timer').textContent = '';
+      document.getElementById('react-result').style.display = 'block';
+      document.getElementById('react-result').textContent = '⚡ You tapped ' + reactScore + ' times! Great reflexes!';
+      document.getElementById('react-btn').textContent = 'Play Again';
+      document.getElementById('react-btn').style.display = 'inline-block';
+    }
+  }, 1000);
+  function flashGreen() {
+    if (!reactActive) return;
+    const box = document.getElementById('reaction-box');
+    const delay = 1000 + Math.random() * 2000;
+    reactTimeout = setTimeout(() => {
+      if (!reactActive) return;
+      reactGreen = true;
+      box.style.background = '#4caf50';
+      box.style.color = 'white';
+      box.textContent = 'TAP NOW! ⚡';
+      reactTimeout = setTimeout(() => {
+        reactGreen = false;
+        box.style.background = 'var(--sage-light)';
+        box.style.color = 'var(--text)';
+        box.textContent = 'Wait...';
+        flashGreen();
+      }, 800);
+    }, delay);
+  }
+  flashGreen();
+}
+function reactTap() {
+  if (!reactActive) return;
+  if (reactGreen) {
+    reactScore++;
+    document.getElementById('react-score').textContent = 'Taps: ' + reactScore;
+  }
+}
+</script>
+</body>
+</html>
